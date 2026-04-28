@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Toilet Occupancy Tracker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            width: 200px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .count {
+            font-size: 40px;
+            margin: 15px 0;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .enter {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .leave {
+            background-color: #f44336;
+            color: white;
+        }
+
+        button:hover {
+            opacity: 0.8;
+        }
+
+        /* NOTEPAD SECTION */
+        .input-section {
+            margin-top: 50px;
+        }
+
+        textarea {
+            width: 60%;
+            height: 200px;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+            resize: none;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<h1>Toilet Occupancy Tracker</h1>
+
+<div class="container">
+
+    <!-- Male -->
+    <div class="card">
+        <h2>Male 🚹</h2>
+        <div id="maleCount" class="count">0</div>
+        <button class="enter" onclick="enter('male')">Enter</button>
+        <button class="leave" onclick="leave('male')">Leave</button>
+        <p>Max: 2</p>
+    </div>
+
+    <!-- Female -->
+    <div class="card">
+        <h2>Female 🚺</h2>
+        <div id="femaleCount" class="count">0</div>
+        <button class="enter" onclick="enter('female')">Enter</button>
+        <button class="leave" onclick="leave('female')">Leave</button>
+        <p>Max: 2</p>
+    </div>
+
+    <!-- Handicapped -->
+    <div class="card">
+        <h2>Handicapped ♿</h2>
+        <div id="handicapCount" class="count">0</div>
+        <button class="enter" onclick="enter('handicap')">Enter</button>
+        <button class="leave" onclick="leave('handicap')">Leave</button>
+        <p>Max: 1</p>
+    </div>
+
+</div>
+
+<!-- NOTEPAD AREA -->
+<div class="input-section">
+    <h2>Waitlist</h2>
+    <textarea placeholder="Type your notes here..."></textarea>
+</div>
+
+<script>
+    const capacity = {
+        male: 2,
+        female: 2,
+        handicap: 1
+    };
+
+    const counts = {
+        male: 0,
+        female: 0,
+        handicap: 0
+    };
+
+    function enter(type) {
+        if (counts[type] < capacity[type]) {
+            counts[type]++;
+            updateDisplay(type);
+        } else {
+            alert(type.toUpperCase() + " toilet is full!");
+        }
+    }
+
+    function leave(type) {
+        if (counts[type] > 0) {
+            counts[type]--;
+            updateDisplay(type);
+        }
+    }
+
+    function updateDisplay(type) {
+        document.getElementById(type + "Count").innerText = counts[type];
+    }
+</script>
+
+</body>
+</html>
